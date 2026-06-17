@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# config backups produced by the tool
+*.bak-codex-model-*
+config.toml.bak-*
+
+# editor cruft
+*.swp
+*~
