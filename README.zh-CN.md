@@ -7,6 +7,10 @@
 
 **[English README →](README.md)**
 
+<p align="center">
+  <img src="assets/menu.png" alt="codex-model 交互菜单" width="640">
+</p>
+
 ---
 
 ## 为什么需要它

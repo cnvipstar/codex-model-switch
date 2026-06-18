@@ -7,6 +7,10 @@
 
 **[中文说明 / Chinese README →](README.zh-CN.md)**
 
+<p align="center">
+  <img src="assets/menu.png" alt="codex-model interactive menu" width="640">
+</p>
+
 ---
 
 ## Why this exists
