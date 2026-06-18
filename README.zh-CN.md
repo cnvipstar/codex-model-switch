@@ -138,6 +138,27 @@ export CODEX_MODEL_OSS_PROVIDER="lmstudio"
 3. 把新键插到最前面 —— `local` 模式写三行;`native` 模式只写 `model`(让 Codex 回退到内置云端 provider)。
 4. 先备份成 `.bak-codex-model-<时间戳>`,再写入临时文件并 `os.replace()` 原子替换。
 
+## 常见问题(FAQ)
+
+### 支持 Responses API(`wire_api`)吗?
+
+支持 —— 而且这是在 **provider 层**决定的,跟本工具无关。`wire_api = "responses"` 走 `/v1/responses`;`wire_api = "chat"` 走 `/v1/chat/completions`。
+
+**较新的 Ollama 已支持 Responses API**,Codex 内置的 `ollama` provider 走的就是它 —— `gpt-oss` 系列在 `/v1/responses` 上实测正常,无需额外配置。
+
+如果你的本地服务没实现 `/v1/responses`(老版 Ollama、LM Studio、llama.cpp 等),自定义一个 `wire_api = "chat"` 的 provider:
+
+```toml
+[model_providers.local]
+name     = "Local"
+base_url = "http://localhost:11434/v1"
+wire_api = "chat"
+```
+
+然后让工具指向它:`export CODEX_MODEL_PROVIDER_ID=local`。
+
+`codex-model-switch` 只重写 `model` / `model_provider` / `oss_provider`;`wire_api` 在 provider 块里设一次即可,两种协议都支持。
+
 ## 注意事项
 
 - Codex **App 下拉框不会显示本地模型** —— 这是显示层问题;`config.toml` 才是真正生效的来源。

@@ -138,6 +138,27 @@ export CODEX_MODEL_OSS_PROVIDER="lmstudio"
 3. Prepends the new keys — for `local` it writes all three; for `native` it writes only `model` (so Codex falls back to its built-in cloud provider).
 4. Writes to a temp file and `os.replace()`s it (atomic), after copying a `.bak-codex-model-<timestamp>`.
 
+## FAQ
+
+### Does this work with the Responses API (`wire_api`)?
+
+Yes — and it's handled at the **provider** level, not by this tool. `wire_api = "responses"` uses `/v1/responses`; `wire_api = "chat"` uses `/v1/chat/completions`.
+
+**Recent Ollama supports the Responses API**, and Codex's built-in `ollama` provider uses it — `gpt-oss` models run fine over `/v1/responses` (tested). Nothing to configure.
+
+If your local server doesn't implement `/v1/responses` (older Ollama, LM Studio, llama.cpp, …), define a provider with `wire_api = "chat"`:
+
+```toml
+[model_providers.local]
+name     = "Local"
+base_url = "http://localhost:11434/v1"
+wire_api = "chat"
+```
+
+…then point the switcher at it: `export CODEX_MODEL_PROVIDER_ID=local`.
+
+`codex-model-switch` only rewrites `model` / `model_provider` / `oss_provider`; `wire_api` is set once in the provider block, so both protocols are supported.
+
 ## Caveats
 
 - The Codex **App dropdown will not show local models** — that's cosmetic; `config.toml` is the source of truth.
